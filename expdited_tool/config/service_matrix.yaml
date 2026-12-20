@@ -1,0 +1,320 @@
+# Job Aid: Service Type x Member Plan Expedited Matrix
+# 100% Rule-Based Lookup (No AI).
+# Plans: Medicare, CompleteCare, Connection, Medicaid/HARP, CHPlus, SHP, Commercial
+
+plans:
+  - "Medicare"
+  - "CompleteCare"
+  - "Connection"
+  - "Medicaid/HARP"
+  - "CHPlus"
+  - "SHP"
+  - "Commercial"
+
+plan_aliases:
+  Medicare:
+    - "medicare"
+    - "medicare advantage"
+  CompleteCare:
+    - "completecare"
+    - "complete care"
+  Connection:
+    - "connection"
+    - "fidelis connection"
+  "Medicaid/HARP":
+    - "medicaid"
+    - "harp"
+    - "medicaid/harp"
+    - "medicaid harp"
+  CHPlus:
+    - "chplus"
+    - "ch plus"
+    - "child health plus"
+  SHP:
+    - "shp"
+    - "essential plan"
+  Commercial:
+    - "commercial"
+
+services:
+  - id: "dialysis_facility"
+    name: "Dialysis Facility"
+    keywords:
+      - "dialysis facility"
+      - "dialysis center"
+      - "hemodialysis"
+      - "peritoneal dialysis"
+      - "dialysis"
+    plans:
+      Medicare: true
+      CompleteCare: true
+      Connection: true
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: false
+      Commercial: true
+
+  - id: "snf_skilled"
+    name: "Skilled Nursing Facility (SNF) - Skilled (ARF/Acute)"
+    keywords:
+      - "skilled nursing facility"
+      - "arf/acute"
+      - "acute rehab facility"
+      - "skilled nursing"
+      - "snf"
+    exclude_if_line_contains:
+      - "custodial"
+    plans:
+      Medicare: true
+      CompleteCare: true
+      Connection: true
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: true
+      Commercial: true
+
+  - id: "snf_custodial"
+    name: "Skilled Nursing Facility (SNF) - Custodial"
+    keywords:
+      - "snf custodial"
+      - "custodial care"
+      - "custodial"
+    require_any_context:
+      - "snf"
+      - "skilled nursing"
+      - "facility"
+      - "inpatient"
+    plans:
+      Medicare: true
+      CompleteCare: true
+      Connection: true
+      "Medicaid/HARP": true
+      CHPlus: false
+      SHP: true
+      Commercial: false
+
+  - id: "inpatient_rehab"
+    name: "Inpatient Rehabilitation"
+    keywords:
+      - "inpatient rehabilitation"
+      - "inpatient rehab"
+      - "inpatient physical rehabilitation"
+    plans:
+      Medicare: true
+      CompleteCare: true
+      Connection: true
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: true
+      Commercial: true
+
+  - id: "corf"
+    name: "Comprehensive Outpatient Rehabilitation Facility (CORF)"
+    keywords:
+      - "comprehensive outpatient rehabilitation facility"
+      - "comprehensive outpatient rehabilitation"
+      - "corf"
+    plans:
+      Medicare: true
+      CompleteCare: true
+      Connection: true
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: false
+      Commercial: true
+
+  - id: "home_health"
+    name: "Certified / Skilled Home Health Agency"
+    keywords:
+      - "certified home health agency"
+      - "skilled home health agency"
+      - "home health agency"
+      - "home health"
+      - "chha"
+    plans:
+      Medicare: true
+      CompleteCare: true
+      Connection: true
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: true
+      Commercial: true
+
+  - id: "outpatient_therapy"
+    name: "Outpatient Therapy (PT/OT/ST)"
+    keywords:
+      - "outpatient therapy"
+      - "outpatient physical therapy"
+      - "outpatient occupational therapy"
+      - "outpatient speech therapy"
+      - "outpatient pt"
+      - "outpatient ot"
+      - "outpatient st"
+    exclude_if_line_contains:
+      - "home health"
+      - "corf"
+      - "comprehensive outpatient rehabilitation"
+    plans:
+      Medicare: false
+      CompleteCare: false
+      Connection: false
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: true
+      Commercial: true
+
+  - id: "cdpas_admin_termination"
+    name: "CDPAS Administrative Terminations"
+    keywords:
+      - "cdpas administrative termination"
+      - "administrative termination"
+      - "no physician order"
+      - "lack of registration"
+      - "inappropriate worker"
+      - "no pre-authorization"
+      - "no preauthorization"
+    require_any_context:
+      - "cdpas"
+      - "consumer directed"
+      - "personal assistance"
+      - "administrative termination"
+    plans:
+      Medicare: false
+      CompleteCare: false
+      Connection: false
+      "Medicaid/HARP": false
+      CHPlus: false
+      SHP: false
+      Commercial: false
+
+  - id: "ltss_concurrent"
+    name: "Long-Term Services and Supports (LTSS) - Concurrent Requests"
+    keywords:
+      - "long-term services and supports"
+      - "long term services and supports"
+      - "ltss"
+      - "personal care assistance"
+      - "pca"
+      - "consumer directed personal assistance"
+      - "cdpas"
+      - "incontinence supplies"
+      - "diapers"
+      - "chux"
+      - "private duty nursing"
+      - "adult day care"
+      - "personal emergency response system"
+      - "pers"
+    exclude_if_doc_contains:
+      - "no physician order"
+      - "lack of registration"
+      - "inappropriate worker"
+      - "administrative termination"
+      - "no pre-authorization"
+    plans:
+      Medicare: false
+      CompleteCare: true
+      Connection: true
+      "Medicaid/HARP": true
+      CHPlus: false
+      SHP: true
+      Commercial: false
+
+  - id: "aba"
+    name: "Applied Behavioral Analysis (ABA)"
+    keywords:
+      - "applied behavioral analysis"
+      - "aba therapy"
+      - "aba services"
+      - "aba"
+    plans:
+      Medicare: false
+      CompleteCare: false
+      Connection: false
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: false
+      Commercial: true
+
+  - id: "hcbs"
+    name: "Home and Community-Based Services (HCBS)"
+    keywords:
+      - "home and community-based services"
+      - "home and community based services"
+      - "hcbs"
+    plans:
+      Medicare: false
+      CompleteCare: false
+      Connection: false
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: false
+      Commercial: true
+
+  - id: "cftss"
+    name: "Children and Family Treatment and Support Services (CFTSS)"
+    keywords:
+      - "children and family treatment and support services"
+      - "cftss"
+      - "psychosocial rehabilitation"
+      - "community psychiatric treatment and support"
+    plans:
+      Medicare: false
+      CompleteCare: false
+      Connection: false
+      "Medicaid/HARP": true
+      CHPlus: true
+      SHP: false
+      Commercial: true
+
+  - id: "social_day_care_increase"
+    name: "Social Day Care - Denial of Increase"
+    keywords:
+      - "social day care"
+    require_any_context:
+      - "increase"
+      - "denial of increase"
+      - "requested increase"
+    exclude_if_line_contains:
+      - "termination"
+      - "reduction"
+    plans:
+      Medicare: false
+      CompleteCare: true
+      Connection: false
+      "Medicaid/HARP": false
+      CHPlus: false
+      SHP: true
+      Commercial: false
+
+  - id: "social_day_care_term_red"
+    name: "Social Day Care - Termination or Reduction"
+    keywords:
+      - "social day care"
+    require_any_context:
+      - "termination"
+      - "reduction"
+    plans:
+      Medicare: false
+      CompleteCare: false
+      Connection: false
+      "Medicaid/HARP": false
+      CHPlus: false
+      SHP: false
+      Commercial: false
+
+  - id: "social_day_care_unspecified"
+    name: "Social Day Care (Reason Unspecified)"
+    keywords:
+      - "social day care"
+    exclude_if_doc_contains:
+      - "increase"
+      - "termination"
+      - "reduction"
+    plans:
+      Medicare: false
+      CompleteCare: true
+      Connection: false
+      "Medicaid/HARP": false
+      CHPlus: false
+      SHP: true
+      Commercial: false

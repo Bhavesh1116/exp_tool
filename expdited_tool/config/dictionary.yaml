@@ -1,0 +1,282 @@
+# Expedited Appeal FAX Triage Dictionary & Settings
+# 100% Rule-Based, Offline, Zero-AI Configuration.
+# Edit or add your organization's custom keywords and phrases below.
+
+settings:
+  dpi: 300
+  fuzzy_threshold: 86
+  # If true, any LIFE_THREAT_RISK match automatically elevates final decision to EXPEDITED.
+  # If false, LIFE_THREAT_RISK without direct expedited triggers elevates to NEEDS REVIEW.
+  life_risk_triggers_expedited: true
+
+  # Add Info / Low-Content detection thresholds
+  min_appeal_words: 20
+  min_appeal_markers: 1
+
+  # Checkbox detection geometry & ink fill thresholds
+  checkbox:
+    min_box_px: 16
+    max_box_px: 65
+    max_aspect_deviation: 0.35
+    checked_fill_ratio_min: 0.20
+    unchecked_fill_ratio_max: 0.09
+    max_horizontal_distance_px: 600
+    max_vertical_distance_px: 45
+
+  # Non-AI Classical CV Handwriting detection thresholds
+  handwriting:
+    low_conf_threshold: 48
+    min_low_conf_cluster_words: 3
+    residual_ink_min_area: 90
+    residual_ink_max_area: 18000
+    min_handwriting_cluster_blobs: 5
+
+  # Optional explicit path to tesseract.exe on Windows (auto-detected if blank)
+  tesseract_cmd: ""
+
+# Category 1: Direct Expedited Indicators (Red Tag: [EXPEDITED])
+expedited_direct:
+  # Short acronyms/words matched ONLY on exact word boundaries (no fuzzy match)
+  exact_short_words:
+    - "stat"
+    - "rush"
+    - "asap"
+    - "72h"
+    - "24h"
+    - "48h"
+
+  # Multi-character words & phrases matched via exact + fuzzy matching
+  phrases:
+    - "expedited"
+    - "expedite"
+    - "expedited appeal"
+    - "expedited review"
+    - "expedited request"
+    - "expedited reconsideration"
+    - "expedited redetermination"
+    - "expedited determination"
+    - "expedited coverage"
+    - "expedited processing"
+    - "expedited authorization"
+    - "expedited prior authorization"
+    - "request for expedited"
+    - "requesting expedited"
+    - "fast track"
+    - "fast-track"
+    - "urgent"
+    - "urgent appeal"
+    - "urgent review"
+    - "urgent request"
+    - "urgent medical"
+    - "urgent care request"
+    - "urgently needed"
+    - "need immediate attention"
+    - "needs immediate attention"
+    - "immediate review"
+    - "immediate attention"
+    - "immediate action"
+    - "immediately"
+    - "emergency"
+    - "right away"
+    - "quickly"
+    - "prompt"
+    - "promptly"
+    - "badly needed"
+    - "imperative"
+    - "critical"
+    - "statim"
+    - "rapid turnaround"
+    - "court ordered"
+    - "court-ordered"
+    - "court order"
+    - "priority review"
+    - "high priority"
+    - "time sensitive"
+    - "time-sensitive"
+    - "72 hours"
+    - "72-hour"
+    - "72 hour"
+    - "72 hrs"
+    - "72 hr"
+    - "within 72 hours"
+    - "24 hours"
+    - "24-hour"
+    - "24 hour"
+    - "24 hrs"
+    - "24 hr"
+    - "within 24 hours"
+    - "48 hours"
+    - "48-hour"
+    - "48 hour"
+    - "same day"
+    - "same-day"
+    - "cms expedited"
+    - "medicare expedited"
+
+# Category 1B: Rule 2 — Any document from State of NY or Federal Government Court -> EXPEDITED
+ny_or_federal_court:
+  exact_short_words:
+    - "nys"
+  phrases:
+    - "state of ny"
+    - "state of new york"
+    - "new york state"
+    - "ny state"
+    - "nys department"
+    - "nys doh"
+    - "nysdfs"
+    - "new york department of health"
+    - "new york state department of financial services"
+    - "ny supreme court"
+    - "supreme court of the state of new york"
+    - "federal court"
+    - "federal government court"
+    - "federal district court"
+    - "united states district court"
+    - "u.s. district court"
+    - "us district court"
+    - "united states court of appeals"
+    - "u.s. court of appeals"
+    - "us court of appeals"
+    - "united states supreme court"
+    - "u.s. supreme court"
+    - "us supreme court"
+    - "court ordered"
+    - "court-ordered"
+    - "court order"
+
+# Category 2: Clinical Urgency / Life & Death Risk (Purple Tag: [LIFE / DEATH RISK])
+life_threat_risk:
+  exact_short_words:
+    - "icu"
+    - "die"
+    - "died"
+
+  phrases:
+    - "death"
+    - "risk of death"
+    - "life threatening"
+    - "life-threatening"
+    - "threat to life"
+    - "jeopardize life"
+    - "jeopardize the life"
+    - "seriously jeopardize"
+    - "serious jeopardy"
+    - "jeopardize health"
+    - "regain maximum function"
+    - "ability to regain maximum function"
+    - "imminent danger"
+    - "imminent risk"
+    - "imminent threat"
+    - "loss of life"
+    - "loss of limb"
+    - "loss of function"
+    - "permanent disability"
+    - "permanent damage"
+    - "irreversible"
+    - "irreversible harm"
+    - "organ failure"
+    - "respiratory failure"
+    - "cardiac arrest"
+    - "heart attack"
+    - "myocardial infarction"
+    - "stroke"
+    - "sepsis"
+    - "anaphylaxis"
+    - "hemorrhage"
+    - "severe bleeding"
+    - "suicidal"
+    - "suicide"
+    - "self harm"
+    - "self-harm"
+    - "critical condition"
+    - "critically ill"
+    - "unstable condition"
+    - "acute distress"
+    - "emergency surgery"
+    - "emergent"
+    - "hospice"
+    - "end of life"
+    - "end-of-life"
+    - "palliative"
+    - "terminal illness"
+    - "terminal condition"
+    - "severe pain"
+    - "uncontrolled pain"
+
+# Category 3: Negation & Form Instruction Context Guards
+negation_phrases:
+  - "not expedited"
+  - "non-expedited"
+  - "non expedited"
+  - "no expedited"
+  - "does not meet expedited"
+  - "does not qualify for expedited"
+  - "not qualify for expedited"
+  - "standard appeal only"
+  - "standard review only"
+  - "not urgent"
+
+form_instruction_phrases:
+  - "check if expedited"
+  - "check box if expedited"
+  - "check one"
+  - "select one"
+  - "select appeal type"
+  - "type of appeal"
+  - "if requesting expedited"
+  - "standard or expedited"
+  - "standard vs expedited"
+
+# Category 4: Appeal Content Markers (used to spot sparse "Add Info" faxes)
+appeal_content_markers:
+  - "appeal"
+  - "reconsideration"
+  - "redetermination"
+  - "grievance"
+  - "denial"
+  - "denied"
+  - "adverse determination"
+  - "claim"
+  - "authorization"
+  - "prior authorization"
+  - "medical necessity"
+  - "clinical"
+  - "diagnosis"
+  - "provider"
+  - "physician"
+  - "treatment"
+  - "service"
+  - "date of service"
+  - "cpt"
+  - "icd"
+  - "standard"
+  - "expedited"
+  - "urgent"
+  - "request for review"
+  - "explanation of benefits"
+  - "eob"
+
+# Category 5: Checkbox Label Targets (labels searched adjacent to checkboxes)
+checkbox_expedited_labels:
+  - "expedited"
+  - "expedite"
+  - "urgent"
+  - "emergency"
+  - "critical"
+  - "72 hour"
+  - "72-hour"
+  - "72 hr"
+  - "24 hour"
+  - "fast track"
+  - "rush"
+  - "stat"
+  - "statim"
+  - "court ordered"
+
+checkbox_standard_labels:
+  - "standard"
+  - "routine"
+  - "non-expedited"
+  - "30 day"
+  - "60 day"
